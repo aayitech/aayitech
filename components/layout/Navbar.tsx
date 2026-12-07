@@ -4,96 +4,85 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sparkles, Sun } from "lucide-react";
+import { Menu } from "lucide-react";
 
-import { useTheme } from "@/components/providers/ThemeProvider";
 import MobileMenu from "./MobileMenu";
+import { isActiveNavigationPath, primaryNavigation } from "./navigation";
 
-const navItems = [
-  { name: "Systems", href: "/#system" },
-  { name: "Expertise", href: "/#expertise" },
-  { name: "Private proof", href: "/#proof" },
-  { name: "Process", href: "/#process" },
-  { name: "About", href: "/#about" },
-];
+const hiddenShellRoutes = ["/ambreen", "/mustansar", "/adil", "/shahana"];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const darkMode = theme === "dark";
 
   if (
     pathname === "/jamil" ||
-    pathname.startsWith("/ambreen") ||
-    pathname.startsWith("/mustansar") ||
-    pathname.startsWith("/adil") ||
-    pathname.startsWith("/shahana")
-  ) return null;
+    hiddenShellRoutes.some((route) => pathname.startsWith(route))
+  ) {
+    return null;
+  }
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07110f]/92 text-white backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-[90rem] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/95 text-foreground backdrop-blur-xl">
+        <div className="mx-auto flex h-[4.75rem] max-w-[80rem] items-center justify-between px-5 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3" aria-label="AAYI TECH home">
-            <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#101a18]">
+            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-lg border border-border bg-white">
               <Image
                 src="/logo1.png"
                 alt=""
-                width={44}
-                height={44}
-                style={{ width: 44, height: 44 }}
+                fill
+                sizes="40px"
                 className="object-contain"
+                priority
               />
             </span>
-            <span>
-              <span className="block text-[1.05rem] font-bold tracking-[-0.03em]">
-                AAYI <span className="text-[#f0c76d]">TECH</span>
+            <span className="leading-none">
+              <span className="block text-[1.02rem] font-semibold tracking-[-0.025em]">
+                AAYI <span className="text-accent">TECH</span>
               </span>
-              <span className="mt-0.5 hidden text-xs font-medium uppercase tracking-[0.14em] text-white/50 sm:block">
-                Automation · CRM · Connected systems
+              <span className="mt-1 hidden text-[0.69rem] font-medium tracking-[0.08em] text-muted-foreground sm:block">
+                CRM &amp; AUTOMATION SYSTEMS
               </span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 xl:flex" aria-label="Main navigation">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium text-white/62 transition-colors hover:text-[#7fffc4]"
-              >
-                {item.name}
-              </Link>
-            ))}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+            {primaryNavigation.map((item) => {
+              const active = isActiveNavigationPath(pathname, item.href);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-md px-3 py-2 text-[0.88rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    active
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/12 bg-white/5 text-white/70 transition hover:border-[#7fffc4]/50 hover:text-[#7fffc4]"
-            >
-              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-
             <Link
               href="/contact"
-              className="hidden min-h-10 items-center gap-2 rounded-lg bg-[#7fffc4] px-4 text-sm font-bold text-[#07110f] transition hover:-translate-y-0.5 hover:bg-[#a5ffd5] sm:flex"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              className="hidden min-h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex"
             >
-              <Sparkles className="h-4 w-4" />
-              Get a blueprint
+              Start a project
             </Link>
-
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
+              aria-label="Open navigation"
               aria-expanded={mobileOpen}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/12 bg-white/5 text-white transition hover:border-[#7fffc4]/50 hover:text-[#7fffc4] xl:hidden"
+              className="grid h-10 w-10 place-items-center rounded-md border border-border text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>

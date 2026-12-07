@@ -1,0 +1,470 @@
+.section {
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(5rem, 9vw, 8rem);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.container {
+  width: min(calc(100% - 2rem), 80rem);
+  margin-inline: auto;
+}
+
+.hero {
+  max-width: 52rem;
+}
+
+.eyebrow,
+.panelLabel {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 5.2vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 44rem;
+  margin: 1.6rem 0 0;
+  color: var(--muted-foreground);
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(20rem, 0.82fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.formPanel {
+  padding: clamp(1.4rem, 4vw, 2.75rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 1.5rem 4rem rgb(5 21 17 / 7%);
+}
+
+.formHeader {
+  max-width: 39rem;
+  margin-bottom: 2rem;
+}
+
+.formHeader h2,
+.infoIntro h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.formHeader > p:last-child,
+.infoIntro > p:not(.panelLabel) {
+  margin: 0.85rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.form {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.field label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--input);
+  border-radius: 0.65rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.field input,
+.field select {
+  min-height: 3.15rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.field textarea {
+  min-height: 10.5rem;
+  resize: vertical;
+  padding: 0.9rem;
+  line-height: 1.65;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.78;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.selectWrap select {
+  appearance: none;
+  padding-right: 2.65rem;
+}
+
+.selectWrap svg {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.fieldNote {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.statusRegion:empty {
+  display: none;
+}
+
+.successMessage,
+.errorMessage {
+  margin: 0;
+  border: 1px solid;
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.successMessage {
+  border-color: rgb(22 101 52 / 28%);
+  background: rgb(22 101 52 / 8%);
+  color: #166534;
+}
+
+.errorMessage {
+  border-color: rgb(185 28 28 / 28%);
+  background: rgb(185 28 28 / 8%);
+  color: #b91c1c;
+}
+
+:global(.dark) .successMessage {
+  color: #86efac;
+}
+
+:global(.dark) .errorMessage {
+  color: #fca5a5;
+}
+
+.submitButton {
+  display: inline-flex;
+  min-height: 3.3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  border: 1px solid var(--foreground);
+  border-radius: 0.65rem;
+  padding: 0.8rem 1rem;
+  background: var(--foreground);
+  color: var(--background);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.submitButton svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 160ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  transform: translateY(-2px);
+}
+
+.submitButton:hover:not(:disabled) svg {
+  transform: translateX(0.2rem);
+}
+
+.submitButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ring) 35%, transparent);
+  outline-offset: 3px;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.infoPanel {
+  position: sticky;
+  top: 7.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--secondary);
+}
+
+.infoIntro,
+.nextSteps {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.calendarLink {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+  border-radius: 0.65rem;
+  padding: 0.75rem 1rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.calendarLink svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.calendarLink svg:last-child {
+  margin-left: 0.1rem;
+}
+
+.calendarLink:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  transform: translateY(-2px);
+}
+
+.contactList {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 0.9rem clamp(1.5rem, 4vw, 2.25rem);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.contactRow + .contactRow {
+  border-top: 1px solid var(--border);
+}
+
+a.contactRow {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+a.contactRow:hover {
+  background: var(--card);
+  color: var(--accent);
+}
+
+.contactRow > svg {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--accent);
+}
+
+.contactText {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.contactText span {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.contactText strong {
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.nextSteps .panelLabel {
+  margin-bottom: 1.25rem;
+}
+
+.nextSteps ol {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nextSteps li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.nextSteps li > span {
+  color: var(--accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+}
+
+.nextSteps li p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .infoPanel {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(calc(100% - 1.5rem), 80rem);
+  }
+
+  .section {
+    padding-top: 3.75rem;
+  }
+
+  .title {
+    font-size: clamp(2.55rem, 12vw, 3.5rem);
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    padding: 1.25rem;
+  }
+
+  .calendarLink {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input,
+  .field select,
+  .field textarea,
+  .submitButton,
+  .submitButton svg,
+  .calendarLink,
+  a.contactRow {
+    transition: none;
+  }
+}

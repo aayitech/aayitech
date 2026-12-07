@@ -1,24 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { X } from "lucide-react";
 import { FaGithub, FaLinkedin, FaUpwork } from "react-icons/fa6";
+
+import { isActiveNavigationPath, primaryNavigation } from "./navigation";
 
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
 }
-
-const navLinks = [
-  { label: "Systems", href: "/#system" },
-  { label: "Expertise", href: "/#expertise" },
-  { label: "Private proof", href: "/#proof" },
-  { label: "Process", href: "/#process" },
-  { label: "About Ambreen", href: "/#about" },
-  { label: "All services", href: "/services" },
-];
 
 const socials = [
   { label: "LinkedIn", icon: FaLinkedin, href: "https://linkedin.com/in/ambreen-f-50070a62" },
@@ -27,92 +20,128 @@ const socials = [
 ];
 
 export default function MobileMenu({ open, onClose }: MobileMenuProps) {
+  const pathname = usePathname();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!open) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
     };
-  }, [open]);
+  }, [open, onClose]);
+
+  if (!open) return null;
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md xl:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-        >
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 270, damping: 30 }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#07110f] p-6 text-white sm:p-8"
+    <div
+      className="fixed inset-0 z-[100] bg-black/45 backdrop-blur-sm lg:hidden"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+        className="ml-auto flex h-full w-full max-w-sm flex-col border-l border-white/10 bg-[#0c1b17] p-6 text-white"
+      >
+        <div className="flex items-center justify-between border-b border-white/12 pb-5">
+          <Link href="/" onClick={onClose} className="text-lg font-semibold tracking-[-0.025em]">
+            AAYI <span className="text-[#d8b55b]">TECH</span>
+          </Link>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close navigation"
+            className="grid h-10 w-10 place-items-center rounded-md border border-white/18 text-white/80 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8b55b]"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-6">
-              <Link href="/" onClick={onClose} className="text-xl font-bold tracking-tight">
-                AAYI <span className="text-[#f0c76d]">TECH</span>
-              </Link>
-              <button
-                type="button"
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav className="flex flex-1 flex-col justify-center" aria-label="Mobile navigation">
+          {primaryNavigation.map((item) => {
+            const active = isActiveNavigationPath(pathname, item.href);
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
                 onClick={onClose}
-                aria-label="Close menu"
-                className="grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-white/75 transition hover:border-[#7fffc4]/60 hover:text-[#7fffc4]"
+                aria-current={active ? "page" : undefined}
+                className={`border-b border-white/10 py-4 text-xl font-medium tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#d8b55b] ${
+                  active ? "text-[#e3c976]" : "text-white/78 hover:text-white"
+                }`}
               >
-                <X size={22} />
-              </button>
-            </div>
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-            <nav className="flex flex-1 flex-col justify-center gap-1" aria-label="Mobile navigation links">
-              {navLinks.map((item, index) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={onClose}
-                  className="group flex items-center gap-4 border-b border-white/8 py-4 text-2xl font-semibold tracking-[-0.035em] text-white/88 transition hover:text-[#7fffc4]"
-                >
-                  <span className="font-mono text-xs text-white/35">0{index + 1}</span>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+        <Link
+          href="/contact"
+          onClick={onClose}
+          className="flex min-h-12 items-center justify-center rounded-md bg-[#d8b55b] px-5 text-sm font-semibold text-[#0c1b17] transition-colors hover:bg-[#ead184] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Start a project
+        </Link>
 
-            <Link
-              href="/contact"
-              onClick={onClose}
-              className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[#7fffc4] px-6 font-bold text-[#07110f] transition hover:bg-[#a5ffd5]"
-            >
-              <Sparkles size={18} />
-              Get your automation blueprint
-            </Link>
-
-            <div className="mt-6 flex gap-3" aria-label="Professional profiles">
-              {socials.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <Link
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="grid h-11 w-11 place-items-center rounded-lg border border-white/12 text-white/55 transition hover:border-[#7fffc4]/55 hover:text-[#7fffc4]"
-                  >
-                    <Icon size={17} />
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        <div className="mt-5 flex items-center gap-3" aria-label="Professional profiles">
+          {socials.map((social) => {
+            const Icon = social.icon;
+            return (
+              <Link
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="grid h-10 w-10 place-items-center rounded-md border border-white/15 text-white/60 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8b55b]"
+              >
+                <Icon size={16} aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 }

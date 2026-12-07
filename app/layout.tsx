@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   ],
   creator: "Ambreen Fatima",
   authors: [{ name: "Ambreen Fatima" }],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "AAYI TECH",

@@ -1,158 +1,289 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-import Timeline from "./Timeline";
+import styles from "./approach-page.module.css";
 
-export default function Approach({ contactHref = "/ambreen/contact" }: { contactHref?: string }) {
+const phases = [
+  {
+    name: "Diagnose and map",
+    focus: "Understand the operation before choosing the automation.",
+    work: [
+      "Trace the current workflow, handoffs, exceptions, and sources of truth",
+      "Clarify ownership, access, constraints, and the outcome that matters",
+    ],
+    deliverable: "A system map with a defined problem, scope, and priority order.",
+    gate: "The team agrees on what should change and what should stay manual.",
+  },
+  {
+    name: "Design the system",
+    focus: "Turn the operating model into clear data and decision logic.",
+    work: [
+      "Define lifecycle stages, records, triggers, conditions, and system boundaries",
+      "Select the CRM, n8n workflows, APIs, and controls that fit the job",
+    ],
+    deliverable: "Architecture, workflow logic, data mapping, and an implementation plan.",
+    gate: "Inputs, outputs, ownership, privacy, and failure paths are understood.",
+  },
+  {
+    name: "Build and connect",
+    focus: "Implement the smallest reliable version of the complete flow.",
+    work: [
+      "Configure CRM structure, automations, integrations, notifications, and access",
+      "Document decisions while the system is being built, not after the fact",
+    ],
+    deliverable: "A working connected flow in a controlled environment.",
+    gate: "The core path works end to end with representative data.",
+  },
+  {
+    name: "Validate and launch",
+    focus: "Test the ordinary path, the awkward path, and the recovery path.",
+    work: [
+      "Check permissions, duplicates, retries, alerts, manual overrides, and reporting",
+      "Run acceptance scenarios with the people responsible for the live operation",
+    ],
+    deliverable: "Test evidence, launch notes, and a clear rollback or fallback plan.",
+    gate: "Owners know what success, failure, and intervention look like.",
+  },
+  {
+    name: "Observe and improve",
+    focus: "Make the system easier to operate as real usage reveals more context.",
+    work: [
+      "Review exceptions, workflow health, data quality, and adoption signals",
+      "Refine rules, reporting, documentation, and the backlog for later phases",
+    ],
+    deliverable: "Handoff documentation, review notes, and prioritized improvements.",
+    gate: "The system has an owner, a review rhythm, and a path for change.",
+  },
+];
+
+const principles = [
+  {
+    title: "Privacy by default",
+    detail:
+      "Use the least access needed, keep sensitive records out of public proof, and define how credentials are handed over.",
+  },
+  {
+    title: "Human control",
+    detail:
+      "Automation supports judgment. High-impact or uncertain actions can pause for review instead of silently continuing.",
+  },
+  {
+    title: "Visible operation",
+    detail:
+      "Owners need to see what ran, what failed, what needs attention, and which system holds the trusted record.",
+  },
+  {
+    title: "Maintainable handoff",
+    detail:
+      "Names, logic, dependencies, and recovery steps are documented so the system does not depend on memory.",
+  },
+];
+
+const engagementFormats = [
+  {
+    title: "Systems blueprint",
+    bestFor: "A process that feels manual, fragmented, or difficult to scope.",
+    output: "Workflow map, risk notes, architecture direction, and a prioritized implementation plan.",
+    collaboration: "Focused discovery with the people closest to the operation.",
+  },
+  {
+    title: "Implementation",
+    bestFor: "A defined CRM, automation, integration, or connected portal initiative.",
+    output: "Configured systems, working workflows, validation, documentation, and handoff.",
+    collaboration: "Regular decisions and reviews with a named business owner.",
+  },
+  {
+    title: "Optimization and support",
+    bestFor: "An existing system that needs clearer logic, reliability, or better reporting.",
+    output: "Health review, targeted corrections, monitoring improvements, and an actionable backlog.",
+    collaboration: "A review rhythm shaped around system activity and business priorities.",
+  },
+];
+
+interface ApproachProps {
+  contactHref?: string;
+  projectsHref?: string;
+}
+
+export default function Approach({
+  contactHref = "/ambreen/contact",
+  projectsHref = "/ambreen/projects",
+}: ApproachProps) {
   return (
-    <section
-      id="approach"
-      className="relative overflow-hidden bg-background py-24"
-    >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute left-[-10rem] top-0 h-[32rem] w-[32rem] rounded-full bg-primary/12 blur-[180px]" />
+    <div className={styles.page}>
+      <section className={styles.hero} aria-labelledby="approach-title">
+        <div className={`${styles.shell} ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Implementation method</p>
+            <h1 id="approach-title" className={styles.heroTitle}>
+              From operational bottleneck to a system your team can run.
+            </h1>
+            <p className={styles.heroLead}>
+              My approach connects process design, CRM architecture, automation,
+              integration, validation, and handoff. The depth changes with the
+              scope; the discipline around decisions and ownership stays visible.
+            </p>
 
-        <div className="absolute bottom-[-10rem] right-[-8rem] h-[30rem] w-[30rem] rounded-full bg-accent/10 blur-[180px]" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(23,53,46,0.06),transparent_70%)]" />
-      </div>
-
-      <div className="container relative mx-auto px-6">
-
-        {/* Hero */}
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-4xl text-center"
-        >
-          <span className="mb-6 inline-flex rounded-full border border-border bg-secondary px-5 py-2 text-sm font-medium text-accent">
-            My Development Process
-          </span>
-
-          <h1 className="text-5xl font-bold leading-tight text-foreground md:text-6xl">
-            From
-            <span className="text-accent"> Idea </span>
-            to
-            <span className="text-accent"> Scalable Solution</span>
-          </h1>
-
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-muted-foreground">
-            Every successful project follows a structured process.
-            My approach focuses on understanding your business,
-            planning the right architecture,
-            building reliable systems,
-            integrating automation,
-            and continuously improving after launch.
-          </p>
-        </motion.div>
-
-        {/* Why Process Matters */}
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 }}
-          className="mx-auto mt-20 max-w-6xl rounded-3xl border border-border bg-card p-10 backdrop-blur-xl transition-all duration-300 hover:border-accent/40 hover:bg-secondary"
-        >
-          <div className="grid gap-10 lg:grid-cols-2">
-
-            <div>
-              <h2 className="mb-5 text-3xl font-bold text-foreground">
-                Why Every Project Follows a Process
-              </h2>
-
-              <p className="leading-8 text-muted-foreground">
-                Great software isn't created by chance.
-                A structured workflow reduces risks,
-                improves communication,
-                keeps development organized,
-                and ensures that every decision supports your business objectives.
-              </p>
-            </div>
-
-            <div className="grid gap-4">
-              {[
-                "Clear project planning",
-                "Transparent communication",
-                "Scalable architecture",
-                "Quality assurance",
-                "Business-focused solutions",
-                "Long-term maintainability",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-3"
-                >
-                  <CheckCircle2 className="h-5 w-5 text-accent" />
-
-                  <span className="text-foreground">
-                    {item}
-                  </span>
-                </div>
-              ))}
+            <div className={styles.heroActions}>
+              <Link className={styles.primaryLink} href={contactHref}>
+                Request a systems blueprint
+              </Link>
+              <Link className={styles.secondaryLink} href={projectsHref}>
+                Review selected work
+              </Link>
             </div>
           </div>
-        </motion.div>
 
-        {/* Timeline */}
-        <div className="mt-24">
-          <Timeline />
+          <aside className={styles.heroAside} aria-label="What the method keeps visible">
+            <p className={styles.asideLabel}>Kept visible from the start</p>
+            <ul>
+              <li>
+                <span>Business outcome</span>
+                <p>What should become faster, clearer, or more dependable?</p>
+              </li>
+              <li>
+                <span>System ownership</span>
+                <p>Who reviews exceptions, approves change, and owns the record?</p>
+              </li>
+              <li>
+                <span>Failure and fallback</span>
+                <p>What happens when data is missing or an integration does not run?</p>
+              </li>
+            </ul>
+          </aside>
         </div>
+      </section>
 
-        {/* Closing CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="mx-auto mt-24 max-w-5xl rounded-3xl border border-border bg-gradient-to-r from-card via-background to-secondary p-12 text-center backdrop-blur-xl transition-all duration-300 hover:border-accent/40"
-        >
-          <h2 className="text-4xl font-bold text-foreground">
-            A Process Built Around Your Success
-          </h2>
+      <section className={styles.processSection} aria-labelledby="process-title">
+        <div className={styles.shell}>
+          <header className={styles.sectionIntro}>
+            <div>
+              <p className={styles.sectionLabel}>The delivery path</p>
+              <h2 id="process-title" className={styles.sectionTitle}>
+                Five phases, with a decision gate at each handoff.
+              </h2>
+            </div>
+            <p className={styles.sectionCopy}>
+              These phases are a working model, not a fixed timetable. A focused
+              CRM correction and a multi-system implementation use different
+              levels of depth.
+            </p>
+          </header>
 
-          <p className="mx-auto mt-6 max-w-3xl leading-8 text-muted-foreground">
-            Whether you're building a modern website,
-            implementing a CRM,
-            automating business workflows,
-            or integrating AI into your operations,
-            every project follows a proven methodology designed
-            to deliver reliable and measurable results.
-          </p>
+          <div className={styles.phaseHeader} aria-hidden="true">
+            <span>Phase and focus</span>
+            <span>Work inside the phase</span>
+            <span>Deliverable</span>
+            <span>Decision gate</span>
+          </div>
 
-          <Link
-            href={contactHref}
-            className="
-              group
-              mt-10
-              inline-flex
-              items-center
-              gap-2
-              rounded-full
-              bg-primary
-              px-8
-              py-4
-              font-medium
-              text-primary-foreground
-              transition-all
-              duration-300
-              hover:bg-accent
-              hover:text-background
-            "
-          >
-            Let's Build Your Next Project
+          <div className={styles.phaseList}>
+            {phases.map((phase) => (
+              <article className={styles.phase} key={phase.name}>
+                <div className={styles.phaseIdentity}>
+                  <p className={styles.phaseName}>{phase.name}</p>
+                  <p>{phase.focus}</p>
+                </div>
 
-            <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                <div className={styles.phaseWork}>
+                  <p className={styles.mobileColumnLabel}>Work inside the phase</p>
+                  <ul>
+                    {phase.work.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={styles.phaseCell}>
+                  <p className={styles.mobileColumnLabel}>Deliverable</p>
+                  <p>{phase.deliverable}</p>
+                </div>
+
+                <div className={styles.phaseCell}>
+                  <p className={styles.mobileColumnLabel}>Decision gate</p>
+                  <p>{phase.gate}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.principlesSection} aria-labelledby="principles-title">
+        <div className={styles.shell}>
+          <header className={styles.sectionIntro}>
+            <div>
+              <p className={styles.sectionLabel}>Operating principles</p>
+              <h2 id="principles-title" className={styles.sectionTitle}>
+                Reliability is part of the design, not a final polish.
+              </h2>
+            </div>
+            <p className={styles.sectionCopy}>
+              A workflow can run successfully and still be difficult to own.
+              These principles keep the implementation responsible and usable.
+            </p>
+          </header>
+
+          <div className={styles.principlesGrid}>
+            {principles.map((principle) => (
+              <article className={styles.principle} key={principle.title}>
+                <h3>{principle.title}</h3>
+                <p>{principle.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.formatsSection} aria-labelledby="formats-title">
+        <div className={styles.shell}>
+          <header className={styles.sectionIntro}>
+            <div>
+              <p className={styles.sectionLabel}>Ways to work together</p>
+              <h2 id="formats-title" className={styles.sectionTitle}>
+                Start with the level of support the system needs now.
+              </h2>
+            </div>
+            <p className={styles.sectionCopy}>
+              Scope is shaped after discovery, so the engagement can stay focused
+              instead of forcing every problem into the same package.
+            </p>
+          </header>
+
+          <div className={styles.formatsGrid}>
+            {engagementFormats.map((format) => (
+              <article className={styles.format} key={format.title}>
+                <h3>{format.title}</h3>
+                <dl>
+                  <div>
+                    <dt>Best for</dt>
+                    <dd>{format.bestFor}</dd>
+                  </div>
+                  <div>
+                    <dt>Typical output</dt>
+                    <dd>{format.output}</dd>
+                  </div>
+                  <div>
+                    <dt>Collaboration</dt>
+                    <dd>{format.collaboration}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.ctaSection}>
+        <div className={`${styles.shell} ${styles.ctaPanel}`}>
+          <div>
+            <p className={styles.ctaLabel}>Start with the operating problem</p>
+            <h2>Bring the messy workflow. We&apos;ll turn it into a clear system brief.</h2>
+          </div>
+          <Link className={styles.ctaLink} href={contactHref}>
+            Request a systems blueprint
           </Link>
-        </motion.div>
-
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }

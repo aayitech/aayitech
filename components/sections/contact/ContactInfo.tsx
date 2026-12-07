@@ -1,120 +1,76 @@
-"use client";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
-
-import {
-  contactInfo,
-  contactStats,
-} from "./contact.data";
-
-import SocialLinks from "./SocialLinks";
+import { contactInfo, nextSteps } from "./contact.data";
+import styles from "./contact.module.css";
 
 export default function ContactInfo() {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -40 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="space-y-8"
-    >
-      {/* Heading */}
-      <div>
-        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-accent">
-          <CheckCircle2 className="h-4 w-4" />
-          Available for New Projects
-        </span>
-
-        <h2 className="mt-4 text-4xl font-bold text-foreground">
-          Start With the Workflow That Wastes the Most Time
-        </h2>
-
-        <p className="mt-5 max-w-lg leading-8 text-muted-foreground">
-          Share the manual steps, missed follow-ups, reporting gaps, or
-          disconnected tools slowing your team down. We can turn them into a
-          focused HubSpot, GoHighLevel, integration, or Next.js project.
+    <aside className={styles.infoPanel} aria-labelledby="direct-contact-title">
+      <div className={styles.infoIntro}>
+        <p className={styles.panelLabel}>Prefer a direct conversation?</p>
+        <h2 id="direct-contact-title">Book a focused systems call.</h2>
+        <p>
+          Use the calendar if it is easier to talk through the process, the
+          tools involved, and the outcome you need.
         </p>
+        <a
+          href="https://calendar.app.google/kAnt9yvmMNWXwHQ29"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.calendarLink}
+        >
+          <CalendarDays aria-hidden="true" />
+          Book a meeting
+          <ArrowUpRight aria-hidden="true" />
+        </a>
       </div>
 
-      {/* Contact Cards */}
-      <div className="space-y-4">
-        {contactInfo.map((item, index) => {
+      <div className={styles.contactList} aria-label="Direct contact details">
+        {contactInfo.map((item) => {
           const Icon = item.icon;
-
-          const cardClass =
-            "group flex items-center gap-5 rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-accent/40 hover:bg-secondary";
-
-          const iconClass =
-            "flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-secondary text-accent transition-all duration-300 group-hover:border-accent/40 group-hover:bg-accent/10 group-hover:scale-110";
-
           const content = (
             <>
-              <div className={iconClass}>
-                <Icon className="h-6 w-6" />
-              </div>
-
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {item.title}
-                </p>
-
-                <h3 className="mt-1 font-semibold text-foreground transition-colors duration-300 group-hover:text-accent">
-                  {item.value}
-                </h3>
+              <Icon aria-hidden="true" />
+              <div className={styles.contactText}>
+                <span>{item.title}</span>
+                <strong>{item.value}</strong>
               </div>
             </>
           );
 
+          if (!item.href) {
+            return (
+              <div key={item.id} className={styles.contactRow}>
+                {content}
+              </div>
+            );
+          }
+
           return (
-            <motion.div
+            <a
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                delay: index * 0.1,
-              }}
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              className={styles.contactRow}
             >
-              {item.href === "#" ? (
-                <div className={cardClass}>
-                  {content}
-                </div>
-              ) : (
-                <Link
-                  href={item.href}
-                  target="_blank"
-                  className={cardClass}
-                >
-                  {content}
-                </Link>
-              )}
-            </motion.div>
+              {content}
+            </a>
           );
         })}
       </div>
 
-      {/* Stats */}
-<div className="grid grid-cols-3 gap-3">
-  {contactStats.map((stat) => (
-    <div
-      key={stat.id}
-      className="rounded-2xl border border-border bg-card p-3 text-center transition-all duration-300 hover:border-accent/40 hover:bg-secondary sm:p-5"
-    >
-      <h3 className="text-lg font-bold text-accent sm:text-2xl">
-        {stat.value}
-      </h3>
-
-      <p className="mt-1 text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-sm">
-        {stat.label}
-      </p>
-    </div>
-  ))}
-</div>
-
-      {/* Social Links */}
-      <SocialLinks />
-    </motion.div>
+      <div className={styles.nextSteps}>
+        <p className={styles.panelLabel}>What happens next</p>
+        <ol>
+          {nextSteps.map((step, index) => (
+            <li key={step}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </aside>
   );
 }

@@ -2,470 +2,237 @@ import { Project } from "./types";
 
 export const projects: Project[] = [
   {
-  slug: "ai-crm-business-automation",
-
-  featured: true,
-
-  title: "AI CRM & Business Automation Platform",
-
-  category: "CRM & AI",
-
-  shortDescription:
-    "Designed and implemented an enterprise CRM and AI automation platform that streamlined lead management, customer communication, business workflows, and operational processes.",
-
-  description:
-    "Designed and developed a centralized CRM and AI automation ecosystem for procurement-focused businesses. The platform unified lead generation, customer relationship management, AI-assisted qualification, business communication, Google Workspace administration, secure email infrastructure, and workflow automation into a single scalable solution. By integrating multiple business systems, the platform reduced repetitive manual work while improving operational efficiency, visibility, and scalability.",
-
-  image: "/projects/ai-crm-platform.png",
-
-  gallery: [
-    "/projects/ai-crm-platform/dashboard.png",
-    "/projects/ai-crm-platform/pipeline.png",
-    "/projects/ai-crm-platform/workflows.png",
-    "/projects/ai-crm-platform/reporting.png",
-  ],
-
-  tech: [
-    "HubSpot",
-    "GoHighLevel",
-    "Apollo",
-    "OpenAI",
-    "Google Workspace",
-    "Cloudflare",
-    "DNS",
-    "SPF",
-    "DKIM",
-    "DMARC",
-    "REST APIs",
-    "JavaScript",
-  ],
-
-  client: "Enterprise Procurement Organization",
-
-  role: "CRM & AI Automation Engineer",
-
-  overview:
-    "This project focused on building a complete business automation ecosystem rather than implementing a standalone CRM. Multiple operational processes—including lead generation, customer management, AI-assisted qualification, internal communication, reporting, and email infrastructure—were consolidated into a centralized platform that enabled the business to operate more efficiently while supporting future growth.",
-
-  challenge:
-    "The organization relied on disconnected business tools, manual lead qualification, repetitive administrative tasks, and fragmented communication processes. Customer information was spread across multiple platforms, making it difficult to maintain consistent workflows, monitor pipeline activity, and scale operations without increasing manual effort.",
-
-  solution:
-    "I designed and implemented a fully integrated CRM architecture using HubSpot, GoHighLevel, Apollo, OpenAI, Google Workspace, and custom automation workflows. The solution automated lead qualification, centralized CRM operations, managed customer communication, configured secure business email infrastructure with SPF, DKIM, and DMARC authentication, optimized domain configuration, and connected business processes through API-driven integrations.",
-
-  outcome:
-    "The completed platform significantly reduced manual processing, improved lead qualification speed, strengthened customer data management, enhanced reporting visibility, improved email deliverability, and established a scalable operational foundation capable of supporting continued business growth.",
-
-  features: [
-    "AI-powered Lead Qualification",
-    "Custom CRM Pipeline Architecture",
-    "Workflow & Business Process Automation",
-    "Automated Customer Communication",
-    "Google Workspace Administration",
-    "Secure DNS & Email Authentication",
-    "Lead Generation & Apollo Integration",
-    "Performance Reporting Dashboards",
-    "API-based System Integrations",
-    "Centralized Business Operations",
-  ],
-
-  liveUrl: "",
-
-  githubUrl: "",
-},
-
- {
-  slug: "enterprise-hubspot-crm",
-
-  featured: false,
-
-  title: "Enterprise HubSpot CRM Solutions",
-
-  category: "CRM",
-
-  shortDescription:
-    "Designed and optimized HubSpot CRM ecosystems for healthcare, procurement, and business service organizations through custom pipelines, automation, reporting, and system integrations.",
-
-  description:
-    "Designed, implemented, and maintained multiple HubSpot CRM environments for organizations across healthcare, procurement, and professional services. Each implementation was tailored to the client's business processes, enabling efficient lead management, sales operations, workflow automation, reporting, and customer engagement. The objective was to transform HubSpot into a centralized business platform that reduced manual work while improving operational visibility and scalability.",
-
-  image: "/projects/hubspot-ecosystem.png",
-
-  gallery: [
-    "/projects/hubspot-crm/dashboard.png",
-    "/projects/hubspot-crm/pipelines.png",
-    "/projects/hubspot-crm/workflows.png",
-    "/projects/hubspot-crm/reports.png",
-  ],
-
-  tech: [
-    "HubSpot CRM",
-    "HubSpot Workflows",
-    "CRM Automation",
-    "Custom Properties",
-    "Sales Pipelines",
-    "Reporting Dashboards",
-    "REST APIs",
-    "Google Workspace",
-    "JavaScript",
-  ],
-
-  client: "Multiple Enterprise Clients",
-
-  role: "HubSpot CRM Specialist",
-
-  overview:
-    "Implemented and optimized complete HubSpot CRM ecosystems for multiple organizations. Each solution was customized to match the client's sales process, customer lifecycle, reporting requirements, and internal operations while providing a scalable foundation for future business growth.",
-
-  challenge:
-    "Every organization operated with different sales processes, customer journeys, and operational requirements. Many relied on manual data entry, inconsistent pipeline management, limited reporting, and disconnected business tools that reduced team productivity and visibility.",
-
-  solution:
-    "Designed customized CRM architectures using HubSpot by creating structured sales pipelines, workflow automations, custom properties, dashboards, reporting systems, user permissions, integrations, and operational processes. Each implementation was configured to align with the client's unique business model while minimizing repetitive administrative work.",
-
-  outcome:
-    "The completed CRM environments improved operational consistency, increased CRM adoption, reduced manual tasks, enhanced reporting accuracy, streamlined customer management, and provided teams with better visibility into sales and business performance.",
-
-  features: [
-    "Custom Sales Pipeline Design",
-    "Workflow Automation",
-    "Lead & Contact Management",
-    "Custom Properties & Objects",
-    "Reporting & Analytics Dashboards",
-    "Business Process Optimization",
-    "CRM Data Organization",
-    "Third-party Integrations",
-    "User & Permission Management",
-    "Operational Performance Tracking",
-  ],
-
-  liveUrl: "",
-
-  githubUrl: "",
-},
-
-  {
-  slug: "technical-infrastructure-email-systems",
-
-  featured: false,
-
-  title: "Technical Infrastructure & Email Systems",
-
-  category: "Infrastructure",
-
-  shortDescription:
-    "Designed and managed secure business infrastructure including Google Workspace, DNS, email authentication, and cloud-based administration for multiple organizations.",
-
-  description:
-    "Built and maintained secure technical infrastructure for businesses by configuring Google Workspace, DNS records, email authentication, domain verification, and cloud administration. The project focused on improving email reliability, security, domain management, and communication systems while supporting CRM platforms and business automation.",
-
-  image: "/projects/infrastructure.png",
-
-  gallery: [
-    // "/projects/infrastructure.png",
-    // "/projects/infrastructure.png",
-    // "/projects/infrastructure.png",
-    // "/projects/infrastructure.png",
-  ],
-
-  tech: [
-    "Google Workspace",
-    "Cloudflare",
-    "DNS",
-    "SPF",
-    "DKIM",
-    "DMARC",
-    "Domain Verification",
-    "Email Deliverability",
-    "MX Records",
-    "Business Email",
-  ],
-
-  client: "Multiple Enterprise Clients",
-
-  role: "Infrastructure & Systems Engineer",
-
-  overview:
-    "Developed secure and reliable business infrastructure by managing domains, email services, authentication records, and cloud administration. The solution ensured that communication systems remained secure, reliable, and fully integrated with CRM and business platforms.",
-
-  challenge:
-    "Many organizations experienced email delivery failures, authentication issues, inconsistent DNS configurations, and fragmented infrastructure management. These problems affected communication reliability, business operations, and overall system security.",
-
-  solution:
-    "Configured Google Workspace, Cloudflare DNS, SPF, DKIM, DMARC, MX records, domain verification, and secure email authentication while managing cloud administration and business infrastructure. The environment was optimized to support CRM platforms, automation systems, and reliable organizational communication.",
-
-  outcome:
-    "Improved email deliverability, strengthened domain security, simplified infrastructure management, reduced configuration issues, and provided organizations with a stable, secure, and scalable technical foundation for future growth.",
-
-  features: [
-    "Google Workspace Administration",
-    "DNS Configuration & Management",
-    "SPF, DKIM & DMARC Authentication",
-    "Domain Verification",
-    "Business Email Setup",
-    "Cloudflare Configuration",
-    "Email Deliverability Optimization",
-    "Secure Infrastructure Management",
-    "CRM & Email Integration",
-    "Technical Support & Maintenance",
-  ],
-
-  liveUrl: "",
-
-  githubUrl: "",
-},
-
-  {
-  slug: "business-websites-crm-integration",
-
-  featured: false,
-
-  title: "Business Websites & CRM Integration",
-
-  category: "Web Development",
-
-  shortDescription:
-    "Designed and developed modern business websites integrated with CRM platforms, marketing tools, analytics, and automation systems.",
-
-  description:
-    "Designed, developed, and maintained business websites using Next.js, WordPress, PHP, JavaScript, and Tailwind CSS. Beyond creating responsive websites, each project focused on connecting business platforms such as CRM systems, contact forms, analytics, marketing tools, and automation services to create a complete digital experience that supports business operations and customer engagement.",
-
-  image: "/projects/business-websites.png",
-
-  gallery: [
-    // "/projects/business-websites.png",
-    // "/projects/business-websites.png",
-    // "/projects/business-websites.png",
-    // "/projects/business-websites.png",
-  ],
-
-  tech: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "WordPress",
-    "PHP",
-    "JavaScript",
-    "HTML5",
-    "CSS3",
-    "HubSpot",
-    "Google Analytics",
-    "Google Workspace",
-  ],
-
-  client: "Multiple Business Clients",
-
-  role: "Full Stack Web Developer",
-
-  overview:
-    "Developed responsive business websites that combined modern UI design with CRM integration, lead generation, analytics, and automation. Every website was designed to be more than an online presence by supporting business operations, customer communication, and digital marketing activities.",
-
-  challenge:
-    "Clients required professional, responsive websites that could integrate with existing CRM systems, marketing platforms, analytics tools, and business workflows while maintaining performance, usability, and scalability.",
-
-  solution:
-    "Designed and developed custom business websites using Next.js, WordPress, PHP, and Tailwind CSS. Integrated CRM platforms, contact forms, Google Analytics, Google Workspace, marketing tools, and automation systems while optimizing website performance, responsiveness, SEO, and user experience.",
-
-  outcome:
-    "Delivered modern business websites that improved user experience, strengthened digital presence, increased lead generation capabilities, simplified business processes, and provided scalable platforms that support future business growth.",
-
-  features: [
-    "Responsive Web Design",
-    "CRM Integration",
-    "Lead Capture Forms",
-    "Marketing Tool Integration",
-    "Google Analytics Setup",
-    "SEO Optimization",
-    "Performance Optimization",
-    "Modern UI/UX Design",
-    "Business Automation Integration",
-    "Cross-device Compatibility",
-  ],
-
-  liveUrl: "",
-
-  githubUrl: "",
-},
-
-  {
-  slug: "personal-portfolio-website",
-
-  featured: false,
-
-  title: "Personal Portfolio Website",
-
-  category: "Web Development",
-
-  shortDescription:
-    "Designed and developed a premium portfolio website showcasing CRM solutions, AI automation, technical infrastructure, and modern web development expertise.",
-
-  description:
-    "Designed and developed a fully responsive portfolio website to showcase real-world CRM implementations, AI automation projects, technical infrastructure solutions, and business website development. Built using modern frontend technologies with a strong emphasis on clean architecture, reusable components, smooth animations, and an engaging user experience. The website demonstrates both technical expertise and the ability to present complex solutions through a professional digital presence.",
-
-  image: "/projects/portfolio.png",
-
-  gallery: [
-    // "/projects/portfolio.png",
-    // "/projects/portfolio.png",
-    // "/projects/portfolio.png",
-    // "/projects/portfolio.png",
-  ],
-
-  tech: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "Framer Motion",
-    "shadcn/ui",
-    "Lucide React",
-    "Vercel",
-    "Git",
-    "GitHub",
-  ],
-
-  client: "Personal Project",
-
-  role: "Frontend Developer & UI Designer",
-
-  overview:
-    "The objective of this project was to create a modern portfolio that reflects professional experience in CRM systems, AI automation, technical infrastructure, and full-stack web development. Rather than building a simple portfolio, the focus was on creating an interactive experience that demonstrates both technical capability and design quality.",
-
-  challenge:
-    "Traditional portfolio websites often fail to communicate the depth of technical work involved in enterprise CRM implementations and automation projects. The challenge was to present complex technical solutions in a visually engaging, easy-to-understand, and professional format while maintaining excellent performance and responsiveness.",
-
-  solution:
-    "Built a custom portfolio using Next.js, TypeScript, Tailwind CSS, and Framer Motion with reusable components, dynamic project pages, responsive layouts, smooth animations, and SEO-friendly architecture. The website organizes technical projects into detailed case studies, allowing visitors to understand the business challenges, implemented solutions, technologies used, and measurable outcomes of each project.",
-
-  outcome:
-    "The final product is a modern, high-performance portfolio that effectively communicates technical expertise, strengthens professional branding, and provides potential clients and employers with a comprehensive overview of real-world projects and engineering capabilities.",
-
-  features: [
-    "Modern Responsive Design",
-    "Dynamic Project Case Studies",
-    "Reusable Component Architecture",
-    "Interactive UI Animations",
-    "SEO-Friendly Structure",
-    "Optimized Performance",
-    "Mobile-First Experience",
-    "Dark Theme Interface",
-    "Scalable Next.js Architecture",
-    "Professional Technical Showcase",
-  ],
-
-  liveUrl:
-    "https://aayitech.netlify.app/",
-
-  githubUrl: "",
-},
-
-  {
-    slug: "logistics-operations-platform",
-
-    title: "Logistics Operations Platform",
-    category: "CRM",
-
+    slug: "ai-crm-business-automation",
+    featured: true,
+    title: "Procurement CRM & Automation System",
+    category: "CRM & Automation",
     shortDescription:
-      "CRM operations and automation platform for a logistics company.",
-
+      "An anonymized connected system for lead operations, qualification, communication, and workflow coordination.",
     description:
-      "Managed CRM operations, Apollo lead generation, Google Workspace administration, DNS configuration, and business automation for a confidential logistics platform.",
-
-    image: "/projects/infrastructure.png",
-
-    gallery: [
-      "/projects/infrastructure.png",
-    ],
-
+      "Designed a connected CRM and automation environment that brought lead operations, qualification, communication, reporting, and supporting infrastructure into one operating model.",
+    image: "/projects/synthetic-automation-flow.svg",
+    gallery: ["/projects/synthetic-automation-flow.svg"],
     tech: [
+      "HubSpot",
       "GoHighLevel",
       "Apollo",
+      "OpenAI",
       "Google Workspace",
-      "DNS",
-      "Automation",
+      "REST APIs",
+      "Webhooks",
     ],
-
-    client: "Confidential Logistics Client",
-    role: "CRM & Automation Specialist",
-    // duration: "2025–Present",
-
+    client: "Confidential procurement organization",
+    role: "CRM & Automation Engineer",
     overview:
-      "Managed CRM, lead generation, automations, and technical infrastructure for a confidential logistics operation.",
-
+      "The engagement brought several operational processes into a coordinated system instead of treating the CRM, outreach tools, communication, and reporting as separate projects.",
     challenge:
-      "Needed centralized operations for logistics, leads, customers and automation.",
-
+      "Lead and customer information moved between disconnected tools, while qualification and internal follow-up depended on repetitive manual work and inconsistent handoffs.",
     solution:
-      "Built workflows, CRM dashboards, integrations and operational automations.",
-
+      "I mapped the operating flow, structured the CRM, connected supporting tools, introduced controlled automation, and documented ownership and exception paths for the team.",
     outcome:
-      "Improved operational visibility, automation efficiency and lead management.",
-
+      "The organization gained a more consistent operating flow, clearer ownership, and a shared view of customer and pipeline activity. Identifying details and quantitative results remain confidential.",
     features: [
-      "CRM",
-      "Lead Automation",
-      "Documents",
-      "Payments",
-      "Google Workspace",
+      "CRM architecture",
+      "Lead qualification workflow",
+      "Pipeline and lifecycle rules",
+      "Cross-tool automation",
+      "Communication workflows",
+      "Reporting visibility",
+      "Access and handover documentation",
     ],
-
     liveUrl: "",
     githubUrl: "",
   },
-
-  // {
-  //   slug: "portfolio",
-
-  //   title: "Personal Portfolio Website",
-  //   category: "Web Development",
-
-  //   shortDescription:
-  //     "Modern portfolio built using Next.js, TypeScript and Tailwind CSS.",
-
-  //   description:
-  //     "Designed and developed a modern portfolio website using Next.js, TypeScript, Tailwind CSS, and Framer Motion to showcase CRM implementations, AI automation, technical infrastructure, and business systems.",
-
-  //   image: "/projects/portfolio.png",
-
-  //   gallery: [
-  //     // "/projects/portfolio.png",
-  //   ],
-
-  //   tech: [
-  //     "Next.js",
-  //     "TypeScript",
-  //     "Tailwind CSS",
-  //     "Framer Motion",
-  //   ],
-
-  //   client: "Personal Project",
-  //   role: "Designer & Developer",
-  //   // duration: "2026",
-
-  //   overview:
-  //     "Designed and developed a premium portfolio focused on CRM, AI automation and technical systems.",
-
-  //   challenge:
-  //     "Create a portfolio that communicates enterprise-level technical expertise rather than just web development.",
-
-  //   solution:
-  //     "Built a custom Next.js website with animated UI, reusable components, and detailed case studies.",
-
-  //   outcome:
-  //     "A professional portfolio that demonstrates real client work and technical capabilities.",
-
-  //   features: [
-  //     "Next.js",
-  //     "Dark UI",
-  //     "Animations",
-  //     "Case Studies",
-  //     "Responsive",
-  //   ],
-
-  //   liveUrl: "https://agent-6a5d120f16620955a37493bb--aayitech.netlify.app",
-  //   githubUrl: "",
-  // },
+  {
+    slug: "enterprise-hubspot-crm",
+    featured: false,
+    title: "HubSpot Revenue Operations Systems",
+    category: "CRM",
+    shortDescription:
+      "Anonymized HubSpot architecture patterns for pipelines, lifecycle management, workflows, and reporting.",
+    description:
+      "Designed and maintained HubSpot environments around different customer journeys, sales processes, ownership models, and reporting requirements.",
+    image: "/projects/synthetic-crm-architecture.svg",
+    gallery: ["/projects/synthetic-crm-architecture.svg"],
+    tech: [
+      "HubSpot CRM",
+      "HubSpot Workflows",
+      "Custom Properties",
+      "Sales Pipelines",
+      "Reporting",
+      "REST APIs",
+      "Google Workspace",
+    ],
+    client: "Confidential organizations",
+    role: "HubSpot CRM Specialist",
+    overview:
+      "The work focused on making HubSpot reflect how each organization qualified, assigned, progressed, and reported on customer activity.",
+    challenge:
+      "Inconsistent properties, manual follow-up, unclear pipeline rules, and disconnected tools made the CRM difficult to trust and harder for teams to operate consistently.",
+    solution:
+      "I designed data structures, lifecycle rules, pipelines, workflow automation, dashboards, permissions, and integrations around the required operating process.",
+    outcome:
+      "Teams received a clearer CRM structure and a more consistent way to manage customer activity. Public materials describe the system pattern without exposing records or unapproved metrics.",
+    features: [
+      "Pipeline architecture",
+      "Lifecycle and ownership rules",
+      "Workflow automation",
+      "Custom properties",
+      "Reporting views",
+      "Permissions and access",
+      "Integration planning",
+    ],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    slug: "technical-infrastructure-email-systems",
+    featured: false,
+    title: "Business Infrastructure & Email Operations",
+    category: "Infrastructure",
+    shortDescription:
+      "An anonymized technical operations pattern covering business email, DNS, authentication, and administrative ownership.",
+    description:
+      "Configured and supported the infrastructure behind reliable business communication, including domains, Google Workspace, DNS, and email authentication.",
+    image: "/projects/synthetic-infrastructure-map.svg",
+    gallery: ["/projects/synthetic-infrastructure-map.svg"],
+    tech: [
+      "Google Workspace",
+      "Cloudflare",
+      "DNS",
+      "SPF",
+      "DKIM",
+      "DMARC",
+      "MX Records",
+    ],
+    client: "Confidential business environments",
+    role: "Infrastructure & Systems Specialist",
+    overview:
+      "This work supported the identity, domain, and communication layer needed by CRM and automation systems.",
+    challenge:
+      "Fragmented ownership and inconsistent DNS or authentication configuration created avoidable communication and administration problems.",
+    solution:
+      "I reviewed the environment, corrected required records, configured authentication, clarified access, and documented the operating setup without publishing sensitive values.",
+    outcome:
+      "The environments received a clearer, documented configuration for ongoing administration. Domains, addresses, credentials, and raw records are intentionally excluded from this portfolio.",
+    features: [
+      "Google Workspace administration",
+      "DNS configuration",
+      "SPF, DKIM, and DMARC",
+      "Domain verification",
+      "Business email setup",
+      "Access documentation",
+    ],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    slug: "business-websites-crm-integration",
+    featured: false,
+    title: "Connected Web & CRM Experiences",
+    category: "Web Systems",
+    shortDescription:
+      "Websites and focused interfaces designed to connect lead capture, CRM data, analytics, and business workflows.",
+    description:
+      "Designed and developed responsive web experiences that connect customer-facing journeys with CRM, forms, analytics, and automation services.",
+    image: "/projects/synthetic-web-system.svg",
+    gallery: ["/projects/synthetic-web-system.svg"],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "WordPress",
+      "HubSpot",
+      "REST APIs",
+    ],
+    client: "Confidential business clients",
+    role: "Full-Stack Web Developer",
+    overview:
+      "The web layer was treated as part of the operating system, not as a disconnected marketing surface.",
+    challenge:
+      "Customer-facing pages needed to collect the right information and pass it reliably into the tools used by sales, service, and operations.",
+    solution:
+      "I designed responsive interfaces, connected forms and CRM records, integrated supporting services, and structured reusable components for ongoing maintenance.",
+    outcome:
+      "The resulting experiences provided a clearer path from visitor interaction to internal follow-up. Client brands and private implementations are not reproduced here.",
+    features: [
+      "Responsive interface design",
+      "CRM-connected forms",
+      "API integration",
+      "Analytics setup",
+      "Reusable components",
+      "Accessible interaction states",
+    ],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    slug: "personal-portfolio-website",
+    featured: false,
+    title: "AAYI TECH Portfolio System",
+    category: "Product Design",
+    shortDescription:
+      "A multi-page Next.js portfolio built to explain complex CRM and automation work without exposing client data.",
+    description:
+      "Designed and developed this portfolio as a structured product: a clear content system, reusable page architecture, privacy-safe project evidence, and a direct path to inquiry.",
+    image: "/projects/synthetic-portfolio-system.svg",
+    gallery: ["/projects/synthetic-portfolio-system.svg"],
+    tech: ["Next.js", "React", "TypeScript", "CSS Modules", "Tailwind CSS", "GitHub"],
+    client: "AAYI TECH",
+    role: "Designer & Developer",
+    overview:
+      "The site needed to make technical responsibility legible while keeping services, technologies, projects, process, profile, and contact as distinct destinations.",
+    challenge:
+      "CRM and automation work is difficult to present publicly because the strongest evidence often contains private records, internal workflows, or client-specific configuration.",
+    solution:
+      "I built a multi-page content and design system with synthetic diagrams, editorial case-study structures, responsive components, route metadata, and a contact workflow.",
+    outcome:
+      "The portfolio now communicates the practice through its own architecture and presentation, while separating public process proof from confidential client evidence.",
+    features: [
+      "Multi-page information architecture",
+      "Reusable design system",
+      "Privacy-safe evidence",
+      "Responsive layouts",
+      "Accessible navigation",
+      "SEO metadata",
+    ],
+    liveUrl: "https://aayitech.netlify.app/",
+    githubUrl: "",
+  },
+  {
+    slug: "logistics-operations-platform",
+    featured: false,
+    title: "Logistics Operations System",
+    category: "CRM & Operations",
+    shortDescription:
+      "A confidential operations pattern connecting CRM, outreach, workspace administration, and workflow handoffs.",
+    description:
+      "Supported CRM operations, lead generation tooling, workspace administration, and workflow coordination for a confidential logistics environment.",
+    image: "/projects/synthetic-operations-system.svg",
+    gallery: ["/projects/synthetic-operations-system.svg"],
+    tech: ["GoHighLevel", "Apollo", "Google Workspace", "DNS", "Workflow automation"],
+    client: "Confidential logistics organization",
+    role: "CRM & Automation Specialist",
+    overview:
+      "The engagement connected customer and operational activity across the CRM, outreach, workspace, and delivery handoffs.",
+    challenge:
+      "Information and responsibility needed to move more consistently between lead handling, customer records, internal coordination, and service delivery.",
+    solution:
+      "I configured the CRM environment, supported automation and lead operations, managed supporting technical setup, and clarified operational handoffs.",
+    outcome:
+      "The work created a more organized operating model and clearer visibility across the systems in scope. All identifying screens and data remain private.",
+    features: [
+      "CRM configuration",
+      "Lead operations",
+      "Workflow automation",
+      "Workspace administration",
+      "Technical support",
+      "Operational handoff design",
+    ],
+    liveUrl: "",
+    githubUrl: "",
+  },
 ];
 
 export const projectCategories = [
