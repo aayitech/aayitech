@@ -29,7 +29,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-3" aria-label="AAYI TECH home">
             <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-lg border border-border bg-white">
               <Image
-                src="/logo1.png"
+                src="/logo2.png"
                 alt=""
                 fill
                 sizes="40px"

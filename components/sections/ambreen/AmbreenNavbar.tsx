@@ -35,7 +35,7 @@ export default function AmbreenNavbar() {
         >
         <div className="h-10 w-10 rounded-md bg-[#0E1311] flex items-center justify-center">
             <Image
-              src="/logo1.png"
+              src="/logo2.png"
               alt="AAYI TECH"
               width={42}
               height={42}

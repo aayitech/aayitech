@@ -18,7 +18,7 @@ export default function AdilPage() {
 
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="AAYI Tech home">
-          <span className={styles.logoMark}><Image src="/logo1.png" alt="" width={42} height={42} preload /></span>
+          <span className={styles.logoMark}><Image src="/logo2.png" alt="" width={42} height={42} preload /></span>
           <span>AAYI<span className={styles.brandAccent}>TECH</span><small>CRM AUTOMATION · NEXT.JS</small></span>
         </Link>
         <nav aria-label="Adil portfolio navigation">
