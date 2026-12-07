@@ -9,6 +9,7 @@ import {
   Briefcase,
   MessageSquare,
   Send,
+  ChevronDown,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -98,7 +99,7 @@ function handleChange(
   <form onSubmit={handleSubmit} className="space-y-6">
         {/* Name */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-foreground">
+          <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-foreground">
             Full Name
           </label>
 
@@ -106,6 +107,7 @@ function handleChange(
             <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500" />
 
             <input
+  id="contact-name"
   type="text"
   name="name"
   value={formData.name}
@@ -135,7 +137,7 @@ focus:ring-accent/20
 
         {/* Email */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-foreground">
+          <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-foreground">
             Email Address
           </label>
 
@@ -143,6 +145,7 @@ focus:ring-accent/20
             <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
 
             <input
+  id="contact-email"
   type="email"
   name="email"
   value={formData.email}
@@ -171,7 +174,7 @@ focus:ring-accent/20"
 
         {/* Company */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-foreground">
+          <label htmlFor="contact-company" className="mb-2 block text-sm font-medium text-foreground">
             Company
           </label>
 
@@ -179,6 +182,7 @@ focus:ring-accent/20"
             <Building2 className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
 
            <input
+  id="contact-company"
   type="text"
   name="company"
   value={formData.company}
@@ -206,7 +210,7 @@ focus:ring-accent/20"
 
         {/* Service */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-foreground">
+          <label htmlFor="contact-service" className="mb-2 block text-sm font-medium text-foreground">
             Service Needed
           </label>
 
@@ -214,6 +218,7 @@ focus:ring-accent/20"
             <Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
 
 <select
+  id="contact-service"
   name="service"
   value={formData.service}
   onChange={handleChange}
@@ -226,7 +231,7 @@ border-border
 bg-background
 py-3
 pl-12
-pr-4
+  pr-11
 text-foreground
 outline-none
 transition-all
@@ -237,17 +242,19 @@ focus:ring-accent/20
 "
 >              <option>HubSpot CRM Automation</option>
               <option>GoHighLevel Automation</option>
+              <option>n8n Workflow Automation</option>
               <option>CRM Audit &amp; Optimization</option>
               <option>CRM API Integration</option>
               <option>Next.js Website or Portal</option>
               <option>Other</option>
             </select>
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           </div>
         </div>
 
         {/* Message */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-foreground">
+          <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-foreground">
             Project Details
           </label>
 
@@ -255,12 +262,13 @@ focus:ring-accent/20
             <MessageSquare className="absolute left-4 top-5 h-5 w-5 text-muted-foreground" />
 
            <textarea
+  id="contact-message"
   rows={6}
   name="message"
   value={formData.message}
   onChange={handleChange}
   required
-  placeholder="Tell me about your project..."
+  placeholder="What is still manual, disconnected, or slowing the team down?"
               className="
 w-full
 resize-none
@@ -284,7 +292,7 @@ focus:ring-accent/20
           </div>
         </div>
 {success && (
-  <div className="rounded-xl border border-green-600/30
+  <div role="status" aria-live="polite" className="rounded-xl border border-green-600/30
 bg-green-600/10
 text-green-700 px-4 py-3 text-sm font-medium">
     {success}
@@ -292,7 +300,7 @@ text-green-700 px-4 py-3 text-sm font-medium">
 )}
 
 {error && (
-  <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
+  <div role="alert" aria-live="assertive" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
     {error}
   </div>
 )}

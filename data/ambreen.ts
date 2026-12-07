@@ -136,7 +136,7 @@ export const experience = [
   },
 
   {
-    company: "RouteTrax",
+    company: "Confidential Logistics Company",
     role: "CRM Technical Support",
     period: "Nov 2025 – Present",
     points: [

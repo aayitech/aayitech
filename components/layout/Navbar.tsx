@@ -1,134 +1,105 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sun } from "lucide-react";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { Menu, Moon, Sparkles, Sun } from "lucide-react";
+
+import { useTheme } from "@/components/providers/ThemeProvider";
 import MobileMenu from "./MobileMenu";
 
 const navItems = [
-  { name: "Services", href: "/services" },
-  { name: "Technologies", href: "/technologies" },
-  { name: "Projects", href: "/projects" },
-  { name: "Approach", href: "/approach" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
-  { name: "Ambreen", href: "/ambreen", featured: true },
+  { name: "Systems", href: "/#system" },
+  { name: "Expertise", href: "/#expertise" },
+  { name: "Private proof", href: "/#proof" },
+  { name: "Process", href: "/#process" },
+  { name: "About", href: "/#about" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [signedInName, setSignedInName] = useState("");
   const { theme, toggleTheme } = useTheme();
   const darkMode = theme === "dark";
 
-  useEffect(() => {
-    fetch("/api/auth/me").then((response) => response.json()).then((result) => setSignedInName(typeof result.user?.full_name === "string" ? result.user.full_name.trim().split(/\s+/)[0] : "")).catch(() => setSignedInName(""));
-  }, [pathname]);
-
-  if (pathname === "/jamil" || pathname.startsWith("/ambreen") || pathname.startsWith("/mustansar") || pathname.startsWith("/adil") || pathname.startsWith("/shahana")) return null;
+  if (
+    pathname === "/jamil" ||
+    pathname.startsWith("/ambreen") ||
+    pathname.startsWith("/mustansar") ||
+    pathname.startsWith("/adil") ||
+    pathname.startsWith("/shahana")
+  ) return null;
 
   return (
     <>
-      <header className="fixed top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07110f]/92 text-white backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-[90rem] items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center gap-3" aria-label="AAYI TECH home">
+            <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#101a18]">
+              <Image
+                src="/logo1.png"
+                alt=""
+                width={44}
+                height={44}
+                style={{ width: 44, height: 44 }}
+                className="object-contain"
+              />
+            </span>
+            <span>
+              <span className="block text-[1.05rem] font-bold tracking-[-0.03em]">
+                AAYI <span className="text-[#f0c76d]">TECH</span>
+              </span>
+              <span className="mt-0.5 hidden text-xs font-medium uppercase tracking-[0.14em] text-white/50 sm:block">
+                Automation · CRM · Connected systems
+              </span>
+            </span>
+          </Link>
 
-          {/* Logo */}
-        <Link href="/" className="flex items-center gap-3">
-  <div className="h-10 w-10 rounded-md bg-[#0E1311] flex items-center justify-center">
-    <Image
-      src="/logo1.png"
-      alt="AAYI TECH"
-      width={42}
-      height={42}
-      className="h-10 w-10 object-contain"
-      priority
-    />
-  </div>
-
-  {/* Brand Text */}
-  <div>
-    <p className="text-lg font-bold tracking-tight text-foreground">
-      AAYI<span className="text-accent">TECH</span>
-    </p>
-
-    <p className="mt-0.5 text-[8px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-      CRM AUTOMATION • CONNECTED SYSTEMS
-    </p>
-  </div>
-</Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-6 xl:flex" aria-label="Main navigation">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className={
-                  item.featured
-                    ? "rounded-full border border-accent/35 bg-accent/10 px-4 py-2 text-sm font-semibold text-foreground transition-all duration-300 hover:border-accent hover:bg-accent hover:text-background"
-                    : `text-sm font-medium transition-colors duration-300 hover:text-accent ${
-                        pathname === item.href ? "text-accent" : "text-muted-foreground"
-                      }`
-                }
+                className="text-sm font-medium text-white/62 transition-colors hover:text-[#7fffc4]"
               >
                 {item.name}
               </Link>
             ))}
           </nav>
 
-          {/* Right Side */}
-          <div className="flex items-center gap-3">
-
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
               onClick={toggleTheme}
-              aria-label={
-                darkMode ? "Switch to light mode" : "Switch to dark mode"
-              }
-              className="border border-border bg-secondary text-foreground transition-all duration-300 hover:bg-accent hover:text-background hover:shadow-lg"
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              className="grid h-10 w-10 place-items-center rounded-lg border border-white/12 bg-white/5 text-white/70 transition hover:border-[#7fffc4]/50 hover:text-[#7fffc4]"
             >
-              {darkMode ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </Button>
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
 
-            {/* Get Started */}
             <Link
-              href={signedInName ? "/account" : "/contact"}
-              className="hidden rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-accent hover:text-background hover:shadow-lg lg:flex"
+              href="/contact"
+              className="hidden min-h-10 items-center gap-2 rounded-lg bg-[#7fffc4] px-4 text-sm font-bold text-[#07110f] transition hover:-translate-y-0.5 hover:bg-[#a5ffd5] sm:flex"
             >
-      {signedInName ? `Welcome, ${signedInName}` : "Let’s talk"}
+              <Sparkles className="h-4 w-4" />
+              Get a blueprint
             </Link>
 
-            {/* Mobile Menu */}
-            <Button
-              variant="ghost"
-              size="icon"
+            <button
+              type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="border border-border bg-secondary text-foreground transition-all duration-300 hover:bg-accent hover:text-background hover:shadow-lg lg:hidden"
+              aria-expanded={mobileOpen}
+              className="grid h-10 w-10 place-items-center rounded-lg border border-white/12 bg-white/5 text-white transition hover:border-[#7fffc4]/50 hover:text-[#7fffc4] xl:hidden"
             >
               <Menu className="h-5 w-5" />
-            </Button>
+            </button>
           </div>
         </div>
       </header>
 
-      <MobileMenu
-        open={mobileOpen}
-        onClose={() => setMobileOpen(false)}
-        signedInName={signedInName}
-      />
+      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
   );
 }

@@ -361,21 +361,21 @@ export const projects: Project[] = [
 },
 
   {
-    slug: "route-trax",
+    slug: "logistics-operations-platform",
 
-    title: "RouteTrax Operations Platform",
+    title: "Logistics Operations Platform",
     category: "CRM",
 
     shortDescription:
       "CRM operations and automation platform for a logistics company.",
 
     description:
-      "Managed CRM operations, Apollo lead generation, Google Workspace administration, DNS configuration, and business automation for the RouteTrax logistics platform.",
+      "Managed CRM operations, Apollo lead generation, Google Workspace administration, DNS configuration, and business automation for a confidential logistics platform.",
 
-    image: "/projects/routetrax.png",
+    image: "/projects/infrastructure.png",
 
     gallery: [
-      "/projects/routetrax.png",
+      "/projects/infrastructure.png",
     ],
 
     tech: [
@@ -386,12 +386,12 @@ export const projects: Project[] = [
       "Automation",
     ],
 
-    client: "RouteTrax",
+    client: "Confidential Logistics Client",
     role: "CRM & Automation Specialist",
     // duration: "2025–Present",
 
     overview:
-      "Managed CRM, lead generation, automations and technical infrastructure for RouteTrax.",
+      "Managed CRM, lead generation, automations, and technical infrastructure for a confidential logistics operation.",
 
     challenge:
       "Needed centralized operations for logistics, leads, customers and automation.",

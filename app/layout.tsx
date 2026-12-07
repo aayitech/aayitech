@@ -20,9 +20,39 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "AAYI TECH | HubSpot & GoHighLevel CRM Automation",
+  metadataBase: new URL("https://aayitech.netlify.app"),
+  title: {
+    default: "AAYI TECH | Business Automation, Built End to End",
+    template: "%s | AAYI TECH",
+  },
   description:
-    "Explore AAYI TECH's CRM automation services, technologies, projects, delivery approach, and contact information.",
+    "CRM architecture, n8n automation, integrations, AI-assisted operations, dashboards, and Next.js portals by Ambreen Fatima.",
+  keywords: [
+    "CRM automation",
+    "n8n automation",
+    "HubSpot specialist",
+    "GoHighLevel automation",
+    "workflow automation",
+    "business systems",
+    "Next.js portals",
+  ],
+  creator: "Ambreen Fatima",
+  authors: [{ name: "Ambreen Fatima" }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "AAYI TECH",
+    title: "AAYI TECH | Business Automation, Built End to End",
+    description:
+      "One systems partner for CRM, automation, integrations, reporting, and custom web experiences.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AAYI TECH | Business Automation, Built End to End",
+    description:
+      "One systems partner for CRM, automation, integrations, reporting, and custom web experiences.",
+  },
 };
 
 export default function RootLayout({

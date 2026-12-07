@@ -167,11 +167,12 @@ export const services: Service[] = [
     shortTitle: "Workflow Automation",
 
     description:
-      "Replace repetitive lead handling, follow-up, task creation, handoffs, and reporting with dependable workflows across your CRM and business tools.",
+      "Replace repetitive lead handling, follow-up, task creation, handoffs, and reporting with dependable n8n, Make, Zapier, and native CRM workflows.",
 
     icon: "workflow",
 
     benefits: [
+      "n8n Workflow Automation",
       "Zapier Automation",
       "Make.com Workflows",
       "HubSpot Automation",
@@ -192,6 +193,7 @@ export const services: Service[] = [
     ],
 
     technologies: [
+      { name: "n8n", icon: "workflow" },
       { name: "Zapier", icon: "workflow" },
       { name: "Make", icon: "workflow" },
       { name: "HubSpot", icon: "briefcase" },

@@ -21,6 +21,7 @@ import {
   Bot,
   BriefcaseBusiness,
   Package,
+  Workflow,
 } from "lucide-react";
 
 export const techStack = [
@@ -100,6 +101,8 @@ export const techStack = [
 
 expertise:
 [
+"n8n Workflows",
+"Make Automations",
 "OpenAI",
 "Chatbots",
 "Workflow Automation",
@@ -108,6 +111,8 @@ expertise:
 "AI Assistants"
 ],
     technologies: [
+      { name: "n8n", icon: Workflow },
+      { name: "Make", icon: Workflow },
       { name: "Zapier", icon: SiZapier },
       { name: "OpenAI", icon: Bot },
     ],
