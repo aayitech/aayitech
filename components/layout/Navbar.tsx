@@ -27,9 +27,9 @@ export default function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/95 text-foreground backdrop-blur-xl">
         <div className="mx-auto flex h-[4.75rem] max-w-[80rem] items-center justify-between px-5 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3" aria-label="AAYI TECH home">
-            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-lg border border-border bg-white">
+            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#091213]">
               <Image
-                src="/logo2.png"
+                src="/logo1.png"
                 alt=""
                 fill
                 sizes="40px"
